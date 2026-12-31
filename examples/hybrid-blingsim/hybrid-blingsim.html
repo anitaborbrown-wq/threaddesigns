@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1100" />
+  <title>BlingSIM.com — Hybrid Nano Banana 3D Thread Design</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500;700&family=Overpass:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #18030D;
+      --bg-deep: #12020A;
+      --card: rgba(255, 232, 200, 0.038);
+      --gold: #E6B556;
+      --gold-hi: #FFF1C9;
+      --coral: #F28B66;
+      --border: rgba(230, 181, 86, 0.22);
+      --text: #FFF9F5;
+      --muted: #C2A3B0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .thread-canvas { width: 1100px; margin: 0 auto; background: var(--bg); overflow: hidden; }
+
+    /* ── SLICE 1: FULL-BLEED NANO BANANA 3D HERO ───────────────── */
+    .hero {
+      position: relative;
+      height: 615px;
+      padding: 36px 64px 54px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      background: #1A030E;
+    }
+    .hero-art {
+      position: absolute;
+      top: 0; right: 0;
+      width: 1100px; height: 619px;
+      object-fit: cover;
+      object-position: right center;
+      z-index: 1;
+      -webkit-mask-image: linear-gradient(180deg, #000 76%, transparent 100%);
+      mask-image: linear-gradient(180deg, #000 76%, transparent 100%);
+    }
+    .hero-vignette {
+      position: absolute; inset: 0; z-index: 2; pointer-events: none;
+      background:
+        linear-gradient(90deg, #18030D 0%, rgba(24,3,13,0.92) 34%, rgba(24,3,13,0.32) 56%, transparent 80%),
+        linear-gradient(180deg, rgba(24,3,13,0.45) 0%, transparent 20%, transparent 76%, #18030D 100%);
+    }
+    .hero-top, .hero-copy { position: relative; z-index: 3; }
+    .hero-top {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(230, 181, 86, 0.20);
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-family: 'Overpass', sans-serif; font-size: 24px; font-weight: 900; letter-spacing: -0.02em;
+    }
+    .brand span { color: var(--gold); }
+    .pill-top {
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(230, 181, 86, 0.12);
+      border: 1px solid rgba(230, 181, 86, 0.4);
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+      color: var(--gold-hi); letter-spacing: 0.08em;
+    }
+
+    .hero-copy { max-width: 530px; margin-bottom: 18px; }
+    .kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 14px;
+    }
+    h1 {
+      font-family: 'Overpass', sans-serif;
+      font-size: 64px; font-weight: 900; line-height: 0.96; letter-spacing: -0.03em;
+      margin-bottom: 18px;
+      text-shadow: 0 12px 32px rgba(0,0,0,0.65);
+    }
+    h1 em {
+      font-style: normal;
+      background: linear-gradient(125deg, #FFF7DC 0%, #E6B556 55%, #C68B2C 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: 16.5px; line-height: 1.58; color: #E2CDD6; margin-bottom: 28px;
+    }
+    .hero-actions { display: flex; gap: 14px; align-items: center; }
+    .btn-gold {
+      padding: 15px 28px; border-radius: 12px;
+      background: linear-gradient(135deg, #FFF1C9 0%, #E6B556 55%, #BE8424 100%);
+      color: #1A030E; font-family: 'Overpass', sans-serif; font-weight: 900; font-size: 15px;
+      box-shadow: 0 14px 36px -6px rgba(230, 181, 86, 0.48);
+    }
+    .btn-ghost {
+      padding: 15px 22px; border-radius: 12px;
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+      color: var(--gold-hi); font-weight: 700; font-size: 14px;
+    }
+
+    .gold-rule {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(230,181,86,0.65) 50%, transparent 100%);
+    }
+
+    /* ── SLICE 2: STATS & 3-STEP ABOUT ─────────────────────────── */
+    .about-sec {
+      padding: 40px 64px 48px;
+      background: radial-gradient(60% 100% at 50% 0%, rgba(230,181,86,0.09) 0%, transparent 72%);
+    }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 34px; }
+    .sbox {
+      text-align: center; padding: 18px 12px; border-radius: 14px;
+      background: linear-gradient(180deg, rgba(230,181,86,0.07), rgba(255,255,255,0.01));
+      border: 1px solid var(--border);
+    }
+    .sval {
+      font-family: 'Overpass', sans-serif; font-size: 34px; font-weight: 900;
+      background: linear-gradient(180deg, #FFF7DC, #E6B556);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .slbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; margin-top: 3px; }
+
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .step-card {
+      background: rgba(38, 7, 22, 0.72); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px 22px;
+    }
+    .snum {
+      display: inline-block; padding: 4px 10px; border-radius: 8px;
+      background: rgba(230,181,86,0.14); border: 1px solid rgba(230,181,86,0.38);
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: var(--gold-hi);
+      margin-bottom: 12px;
+    }
+    .step-card h3 { font-family: 'Overpass', sans-serif; font-size: 18px; font-weight: 800; margin-bottom: 6px; color: #FFF9F5; }
+    .step-card p { font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+
+    /* ── SLICE 3: FEATURES + REFUND GUARANTEE ──────────────────── */
+    .feat-sec { padding: 48px 64px; background: var(--bg-deep); }
+    .sec-head { text-align: center; margin-bottom: 32px; }
+    .sec-head h2 { font-family: 'Overpass', sans-serif; font-size: 38px; font-weight: 900; letter-spacing: -0.025em; margin-top: 6px; }
+    .feat-layout { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 18px; }
+    .feat-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .fbox {
+      background: rgba(42, 8, 25, 0.62); border: 1px solid var(--border);
+      border-radius: 16px; padding: 22px;
+    }
+    .fbox h3 { font-family: 'Overpass', sans-serif; font-size: 17px; font-weight: 800; color: var(--gold-hi); margin-bottom: 6px; }
+    .fbox p { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+    .refund-box {
+      background: linear-gradient(155deg, #4B0F2B 0%, #240514 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: 18px; padding: 26px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 18px 42px -12px rgba(230, 181, 86, 0.25);
+    }
+    .refund-box h3 { font-family: 'Overpass', sans-serif; font-size: 26px; font-weight: 900; line-height: 1.08; color: var(--gold-hi); margin: 10px 0; }
+    .refund-box p { font-size: 13.5px; color: #E2CDD6; line-height: 1.58; }
+
+    /* ── SLICE 4: PREPAID PRICING TIERS ────────────────────────── */
+    .price-sec {
+      padding: 48px 64px;
+      background: radial-gradient(55% 60% at 50% 45%, rgba(230,181,86,0.11) 0%, transparent 72%);
+    }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .pcard {
+      background: rgba(34, 6, 20, 0.86); border: 1px solid var(--border);
+      border-radius: 20px; padding: 28px 24px; display: flex; flex-direction: column; position: relative;
+    }
+    .pcard.pop {
+      background: linear-gradient(180deg, rgba(230,181,86,0.18) 0%, rgba(34,6,20,0.96) 55%);
+      border: 1.8px solid var(--gold);
+      box-shadow: 0 0 48px -12px rgba(230, 181, 86, 0.42);
+    }
+    .pbadge {
+      position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+      background: linear-gradient(90deg, #FFF1C9, #E6B556);
+      color: #1A030E; font-size: 10.5px; font-weight: 800; letter-spacing: 0.09em;
+      padding: 4px 14px; border-radius: 999px; text-transform: uppercase; white-space: nowrap;
+    }
+    .pname { font-family: 'Overpass', sans-serif; font-size: 18px; font-weight: 800; color: var(--gold-hi); }
+    .pprice { font-family: 'Overpass', sans-serif; font-size: 44px; font-weight: 900; margin: 10px 0 4px; color: #fff; }
+    .pprice span { font-size: 14px; color: var(--muted); font-weight: 500; }
+    .plist { list-style: none; margin: 16px 0 22px; display: flex; flex-direction: column; gap: 9px; font-size: 13.5px; color: #EAD9E0; flex: 1; }
+    .plist li::before { content: "✓ "; color: var(--gold); font-weight: 800; }
+    .pcta {
+      text-align: center; padding: 12px; border-radius: 10px; font-weight: 800; font-size: 13.5px;
+      background: rgba(230,181,86,0.12); border: 1px solid var(--border); color: var(--gold-hi);
+    }
+    .pcard.pop .pcta { background: linear-gradient(135deg, #FFF1C9, #E6B556); color: #1A030E; border: none; }
+
+    /* ── SLICE 5: CONTACT & CRYPTO FOOTER ──────────────────────── */
+    .foot {
+      padding: 36px 64px 42px;
+      background: linear-gradient(180deg, #16030C 0%, #260615 100%);
+      display: flex; justify-content: space-between; align-items: center; gap: 24px;
+    }
+    .chips { display: flex; gap: 8px; margin-top: 12px; }
+    .chip {
+      padding: 6px 12px; border-radius: 8px;
+      background: rgba(230,181,86,0.09); border: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: var(--gold-hi);
+    }
+  </style>
+</head>
+<body>
+  <main class="thread-canvas">
+    <!-- SLICE 1: FULL-BLEED NANO BANANA 3D DIAMOND-GOLD SIM HERO -->
+    <section class="hero" data-slice="hero" data-url="https://blingsim.com" data-alt="BlingSIM - Luxury Travel eSIM for 184 Destinations">
+      <img class="hero-art" src="./hero-sim.jpg" alt="" />
+      <div class="hero-vignette"></div>
+
+      <div class="hero-top">
+        <div class="brand">💎 Bling<span>SIM</span></div>
+        <div class="pill-top">● 184 DESTINATIONS • PAY BY CRYPTO</div>
+      </div>
+
+      <div class="hero-copy">
+        <div class="kicker">PREPAID TRAVEL eSIM • ZERO PLASTIC • ZERO APPS</div>
+        <h1>Land Online.<br/><em>Zero Roaming.</em></h1>
+        <p class="hero-sub">We email a QR code, you scan it before boarding, and your own SIM stays active for 2FA &amp; calls. Connect on local 4G/5G networks across 184 destinations from $1.19.</p>
+        <div class="hero-actions">
+          <div class="btn-gold">Pick Your eSIM — From $1.19 →</div>
+          <div class="btn-ghost">Full Refund If Unused</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="gold-rule"></div>
+
+    <!-- SLICE 2: STATS & 3-STEP ABOUT -->
+    <section class="about-sec" data-slice="about" data-alt="About BlingSIM - How It Works">
+      <div class="stats">
+        <div class="sbox"><div class="sval">184</div><div class="slbl">Destinations</div></div>
+        <div class="sbox"><div class="sval">$1.19</div><div class="slbl">Starting Rate</div></div>
+        <div class="sbox"><div class="sval">0 Apps</div><div class="slbl">QR By Email</div></div>
+        <div class="sbox"><div class="sval">100%</div><div class="slbl">Unused Refund</div></div>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="snum">STEP 01</div>
+          <h3>Choose Country or Region</h3>
+          <p>Pick from 184 single-country plans or Europe, Asia, Americas &amp; Global bundles (7 to 180 days).</p>
+        </div>
+        <div class="step-card">
+          <div class="snum">STEP 02</div>
+          <h3>Pay Privately With Crypto</h3>
+          <p>One-time prepaid USD checkout with zero auto-renewals. Your QR arrives instantly via email.</p>
+        </div>
+        <div class="step-card">
+          <div class="snum">STEP 03</div>
+          <h3>Scan at Home, Activate Abroad</h3>
+          <p>Validity only begins the moment your phone connects to a supported local network on arrival.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLICE 3: FEATURES & GUARANTEE -->
+    <section class="feat-sec" data-slice="features" data-alt="What BlingSIM Offers">
+      <div class="sec-head">
+        <div class="kicker" style="margin-bottom:0;">02 / BUILT FOR REAL TRAVELERS</div>
+        <h2>Everything You Need, Nothing You Don't</h2>
+      </div>
+      <div class="feat-layout">
+        <div class="feat-2x2">
+          <div class="fbox"><h3>Keep Your Home Number</h3><p>Leave your physical SIM active for bank 2FA texts &amp; calls while BlingSIM handles all mobile data cheaply.</p></div>
+          <div class="fbox"><h3>100% App-Free Setup</h3><p>No bloated tracking apps required. Scan the emailed QR code directly in iOS or Android settings.</p></div>
+          <div class="fbox"><h3>Hotspot &amp; Messaging</h3><p>Tether laptops and use WhatsApp, Telegram, iMessage &amp; FaceTime seamlessly on local 4G/5G.</p></div>
+          <div class="fbox"><h3>7 to 180-Day Plans</h3><p>From quick weekend trips to 6-month digital nomad stays — pay only for the data you need.</p></div>
+        </div>
+        <div class="refund-box">
+          <div>
+            <div class="mono" style="font-size:10.5px; color:var(--coral); font-weight:700; letter-spacing:0.12em;">ZERO-RISK GUARANTEE</div>
+            <h3>Changed your mind? Full refund.</h3>
+            <p>Plans stay dormant until you land and connect. If your trip changes and the eSIM is unused, you get a 100% full refund — no hidden clauses.</p>
+          </div>
+          <div style="padding-top:14px; border-top:1px solid rgba(255,255,255,0.12); font-size:12px; color:#E2CDD6;">
+            <strong>Unlocked eSIM devices:</strong> iPhone XS/14–16+ · Pixel 4+ · Galaxy S/Z
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="gold-rule"></div>
+
+    <!-- SLICE 4: PREPAID PRICING -->
+    <section class="price-sec" data-slice="pricing" data-url="https://blingsim.com" data-alt="BlingSIM Prepaid eSIM Rates">
+      <div class="sec-head">
+        <div class="kicker" style="margin-bottom:0;">03 / TRANSPARENT PREPAID RATES</div>
+        <h2>All Fees Included. Zero Auto-Renew.</h2>
+      </div>
+      <div class="grid-3">
+        <div class="pcard">
+          <div class="pname">Budget Destinations</div>
+          <div class="pprice">$1.19 <span>+</span></div>
+          <ul class="plist">
+            <li>1 GB – 5 GB Country Plans</li>
+            <li>Turkey, Vietnam, Malaysia, EU</li>
+            <li>Instant QR by Email</li>
+            <li>Activates on Arrival</li>
+          </ul>
+          <div class="pcta">Check Country Rates</div>
+        </div>
+        <div class="pcard pop">
+          <div class="pbadge">★ Most Picked · 7–30 Days</div>
+          <div class="pname">Popular Travel 5GB+</div>
+          <div class="pprice">$10 <span>– $15 avg</span></div>
+          <ul class="plist">
+            <li>USA, UK, Japan, France, Italy, Bali</li>
+            <li>High-Speed Local 4G/5G</li>
+            <li>Hotspot &amp; Tethering Ready</li>
+            <li>100% Full Refund If Unused</li>
+          </ul>
+          <div class="pcta">Pick Your Destination →</div>
+        </div>
+        <div class="pcard">
+          <div class="pname">Regional &amp; Long-Stay</div>
+          <div class="pprice">60–180 <span>days</span></div>
+          <ul class="plist">
+            <li>Europe, Asia, Americas &amp; Global</li>
+            <li>One eSIM Across Borders</li>
+            <li>Ideal for Digital Nomads</li>
+            <li>Prepaid · Zero Contracts</li>
+          </ul>
+          <div class="pcta">View Regional Bundles</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="gold-rule"></div>
+
+    <!-- SLICE 5: CONTACT & CRYPTO FOOTER -->
+    <section class="foot" data-slice="contact" data-url="https://blingsim.com" data-alt="Order BlingSIM eSIM with Crypto">
+      <div>
+        <div style="font-family:'Overpass',sans-serif; font-size:28px; font-weight:900; color:var(--gold-hi);">Pick Your eSIM Before You Board.</div>
+        <div class="mono" style="font-size:12.5px; color:var(--muted); margin-top:4px;">blingsim.com · Instant QR Delivery · Free Compatibility Check</div>
+        <div class="chips">
+          <span class="chip">PAY BY CRYPTO</span><span class="chip">BTC</span><span class="chip">ETH</span><span class="chip">USDT</span><span class="chip">NO AUTO-RENEW</span>
+        </div>
+      </div>
+      <div class="btn-gold" style="flex-shrink:0;">Visit BlingSIM.com ↗</div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=728" />
+  <title>Sellize.io — Matching Marketing Banner (728x120)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Sora:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --t: 0;
+      /* Very calm 8s sine wave for subtle ambient light drift */
+      --breath: calc(0.5 + 0.5 * sin(calc(var(--t) * 360deg)));
+      /* Sheen sweeps gently only during first 22% of the 8s loop, then rests calmly */
+      --sheen-x: calc(-140% + var(--t) * 760%);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #14141F;
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .thread-canvas {
+      width: 728px;
+      height: 120px;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(45% 150% at calc(22% + 12% * sin(calc(var(--t) * 360deg))) 50%, rgba(91, 61, 245, calc(0.24 + 0.08 * var(--breath))) 0%, transparent 72%),
+        radial-gradient(35% 130% at 84% 50%, rgba(0, 212, 170, calc(0.14 + 0.06 * var(--breath))) 0%, transparent 72%),
+        linear-gradient(135deg, #11111B 0%, #171728 55%, #11111B 100%);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+    }
+
+    .left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      position: relative;
+      z-index: 2;
+    }
+    .logo-box {
+      width: 48px; height: 48px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: grid; place-items: center;
+      box-shadow: 0 0 calc(14px + 10px * var(--breath)) rgba(91, 61, 245, 0.35);
+      flex-shrink: 0;
+    }
+    .kicker {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: #00D4AA;
+      margin-bottom: 3px;
+    }
+    .headline {
+      font-family: 'Sora', sans-serif;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+      line-height: 1.15;
+    }
+    .headline span { color: #A799FF; }
+    .sub {
+      font-size: 12px;
+      color: #9E9CB5;
+      margin-top: 3px;
+      font-weight: 500;
+    }
+
+    .cta {
+      position: relative;
+      overflow: hidden;
+      z-index: 2;
+      flex-shrink: 0;
+      padding: 12px 20px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #5B3DF5, #4B2FE0);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 13.5px;
+      box-shadow: 0 8px 22px -6px rgba(91, 61, 245, 0.6);
+      border: 1px solid rgba(255,255,255,0.16);
+    }
+    .cta::after {
+      content: "";
+      position: absolute;
+      top: -30%;
+      left: 0;
+      width: 34%;
+      height: 160%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.42), transparent);
+      transform: translateX(var(--sheen-x)) skewX(-22deg);
+    }
+  </style>
+</head>
+<body>
+  <main class="thread-canvas">
+    <div class="left">
+      <div class="logo-box">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+          <defs>
+            <linearGradient id="sg2" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#6C52FF"/>
+              <stop offset="1" stop-color="#00D4AA"/>
+            </linearGradient>
+          </defs>
+          <polygon points="16,2 29,9.5 29,22.5 16,30 3,22.5 3,9.5" fill="url(#sg2)"/>
+          <path d="M11.5 13.2L16 10.6L20.5 13.2M11.5 18.8L16 21.4L20.5 18.8M11.5 13.2L20.5 18.8" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="kicker">Sellize.io • 27 Payment Gateways • 0% Fee on Pro</div>
+        <div class="headline">If it’s digital, <span>sell it.</span></div>
+        <div class="sub">Instant key &amp; file delivery · Direct payouts · Free plan forever</div>
+      </div>
+    </div>
+    <div class="cta">Start Free →</div>
+  </main>
+</body>
+</html>

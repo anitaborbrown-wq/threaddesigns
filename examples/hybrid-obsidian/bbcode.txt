@@ -1,0 +1,7 @@
+[center]
+[url=https://t.me/ObsidianDesk][img]YOUR_IMAGE_HOST_URL/01_hero.png[/img][/url]
+[img]YOUR_IMAGE_HOST_URL/02_about.png[/img]
+[img]YOUR_IMAGE_HOST_URL/03_features.png[/img]
+[url=https://t.me/ObsidianDesk][img]YOUR_IMAGE_HOST_URL/04_pricing.png[/img][/url]
+[url=https://t.me/ObsidianDesk][img]YOUR_IMAGE_HOST_URL/05_contact.png[/img][/url]
+[/center]

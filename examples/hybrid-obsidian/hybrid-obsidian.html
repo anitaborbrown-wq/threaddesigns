@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1100" />
+  <title>ObsidianVault — True Hybrid (Nano Banana 3D + HTML/CSS)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050403;
+      --surface: rgba(255, 224, 150, 0.035);
+      --gold: #E5B44B;
+      --gold-hi: #FFF0BE;
+      --gold-deep: #9A6B19;
+      --border: rgba(229, 180, 75, 0.22);
+      --text: #FDF9F0;
+      --muted: #A99E8B;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .thread-canvas {
+      width: 1100px;
+      margin: 0 auto;
+      background: var(--bg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ── SLICE 1: FULL-BLEED NANO BANANA 3D HERO ───────────────── */
+    .hero {
+      position: relative;
+      height: 620px;
+      padding: 36px 64px 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      background: #050403;
+    }
+    .hero-art {
+      position: absolute;
+      top: 0; right: -20px;
+      width: 1120px; height: 630px;
+      object-fit: cover;
+      object-position: right center;
+      z-index: 1;
+      opacity: 0.96;
+      -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+      mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+    }
+    .hero-vignette {
+      position: absolute; inset: 0; z-index: 2; pointer-events: none;
+      background:
+        linear-gradient(90deg, #050403 0%, rgba(5,4,3,0.92) 34%, rgba(5,4,3,0.38) 58%, transparent 82%),
+        linear-gradient(180deg, rgba(5,4,3,0.55) 0%, transparent 22%, transparent 74%, #050403 100%);
+    }
+    .hero-top, .hero-copy { position: relative; z-index: 3; }
+    .hero-top {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(229, 180, 75, 0.18);
+    }
+    .brand {
+      display: flex; align-items: center; gap: 11px;
+      font-family: 'Cinzel', serif; font-size: 20px; font-weight: 800; letter-spacing: 0.12em;
+      color: var(--gold-hi);
+    }
+    .brand-gem {
+      width: 14px; height: 14px; transform: rotate(45deg);
+      background: linear-gradient(135deg, #FFF0BE, #E5B44B, #9A6B19);
+      box-shadow: 0 0 18px rgba(229, 180, 75, 0.75);
+    }
+    .cap-badge {
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(229, 180, 75, 0.12);
+      border: 1px solid rgba(229, 180, 75, 0.38);
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+      color: var(--gold-hi); letter-spacing: 0.08em;
+    }
+
+    .hero-copy { max-width: 540px; margin-bottom: 16px; }
+    .kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 14px;
+    }
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 56px; font-weight: 800; line-height: 1.03; letter-spacing: -0.01em;
+      margin-bottom: 18px;
+      text-shadow: 0 10px 30px rgba(0,0,0,0.8);
+    }
+    h1 span {
+      background: linear-gradient(135deg, #FFF7D6 0%, #E5B44B 52%, #B57D1E 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: 16px; line-height: 1.6; color: #D6CEBE; margin-bottom: 28px;
+    }
+    .hero-btns { display: flex; gap: 14px; align-items: center; }
+    .btn-gold {
+      padding: 14px 28px; border-radius: 10px;
+      background: linear-gradient(135deg, #FFF0BE 0%, #E5B44B 55%, #B8801E 100%);
+      color: #090704; font-weight: 800; font-size: 14.5px; letter-spacing: 0.02em;
+      box-shadow: 0 14px 36px -6px rgba(229, 180, 75, 0.48);
+    }
+    .btn-ghost {
+      padding: 14px 22px; border-radius: 10px;
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+      color: var(--gold-hi); font-weight: 700; font-size: 14px;
+    }
+
+    /* Gold Hairline Glow Divider */
+    .gold-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(229,180,75,0.65) 50%, transparent 100%);
+    }
+
+    /* ── SLICE 2: METRICS & ABOUT STRIP ────────────────────────── */
+    .stats-sec {
+      padding: 36px 64px;
+      background: radial-gradient(60% 120% at 50% 0%, rgba(229,180,75,0.08) 0%, transparent 70%);
+    }
+    .stats-row {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+      margin-bottom: 32px;
+    }
+    .sbox {
+      text-align: center; padding: 18px 12px;
+      background: linear-gradient(180deg, rgba(229,180,75,0.06), rgba(255,255,255,0.01));
+      border: 1px solid var(--border); border-radius: 14px;
+    }
+    .sval {
+      font-family: 'Cinzel', serif; font-size: 32px; font-weight: 800;
+      background: linear-gradient(180deg, #FFF7D6, #E5B44B);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .slbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; font-weight: 600; }
+
+    .about-card {
+      background: linear-gradient(135deg, rgba(24,19,12,0.95), rgba(12,10,7,0.95));
+      border: 1px solid var(--border); border-radius: 18px; padding: 28px 32px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center;
+    }
+    .about-card h2 { font-family: 'Cinzel', serif; font-size: 28px; font-weight: 700; margin-bottom: 10px; color: var(--gold-hi); }
+    .about-card p { font-size: 14.5px; color: var(--muted); line-height: 1.65; }
+    .qual { display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: #EFE7D8; }
+    .qual div::before { content: "✦ "; color: var(--gold); font-weight: 800; margin-right: 6px; }
+
+    /* ── SLICE 3: FEATURES (4 LUXURY GLASS CARDS) ──────────────── */
+    .feat-sec { padding: 50px 64px; }
+    .sec-head { text-align: center; margin-bottom: 34px; }
+    .sec-head h2 { font-family: 'Cinzel', serif; font-size: 36px; font-weight: 800; margin-top: 6px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .fcard {
+      background: linear-gradient(160deg, rgba(229,180,75,0.06) 0%, rgba(15,12,8,0.92) 60%);
+      border: 1px solid var(--border); border-radius: 18px; padding: 26px 28px;
+      display: flex; gap: 18px; align-items: flex-start;
+    }
+    .fnum {
+      width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0;
+      background: linear-gradient(135deg, rgba(229,180,75,0.22), rgba(154,107,25,0.12));
+      border: 1px solid rgba(229,180,75,0.45);
+      display: grid; place-items: center;
+      font-family: 'Cinzel', serif; font-weight: 800; font-size: 16px; color: var(--gold-hi);
+    }
+    .fcard h3 { font-family: 'Cinzel', serif; font-size: 18px; font-weight: 700; color: var(--gold-hi); margin-bottom: 6px; }
+    .fcard p { font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+
+    /* ── SLICE 4: 3 LUXURY PRICING TIERS ───────────────────────── */
+    .price-sec {
+      padding: 50px 64px;
+      background: radial-gradient(55% 60% at 50% 45%, rgba(229,180,75,0.12) 0%, transparent 72%);
+    }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .pcard {
+      background: rgba(16, 13, 9, 0.94);
+      border: 1px solid var(--border); border-radius: 20px; padding: 30px 24px;
+      display: flex; flex-direction: column; position: relative;
+    }
+    .pcard.pop {
+      background: linear-gradient(180deg, rgba(229,180,75,0.16) 0%, rgba(16,13,9,0.98) 55%);
+      border: 1.8px solid var(--gold);
+      box-shadow: 0 0 50px -14px rgba(229, 180, 75, 0.45);
+    }
+    .pbadge {
+      position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+      background: linear-gradient(90deg, #FFF0BE, #E5B44B);
+      color: #090704; font-size: 10.5px; font-weight: 800; letter-spacing: 0.1em;
+      padding: 4px 14px; border-radius: 999px; text-transform: uppercase; white-space: nowrap;
+    }
+    .pname { font-family: 'Cinzel', serif; font-size: 18px; font-weight: 700; color: var(--gold-hi); }
+    .pprice { font-family: 'Cinzel', serif; font-size: 44px; font-weight: 800; margin: 12px 0 4px; color: #fff; }
+    .pprice span { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; color: var(--muted); font-weight: 500; }
+    .plist { list-style: none; margin: 18px 0 24px; display: flex; flex-direction: column; gap: 10px; font-size: 13.5px; color: #DED6C6; flex: 1; }
+    .plist li::before { content: "✓ "; color: var(--gold); font-weight: 800; }
+    .pcta {
+      text-align: center; padding: 12px; border-radius: 10px; font-weight: 800; font-size: 13.5px;
+      background: rgba(229,180,75,0.10); border: 1px solid var(--border); color: var(--gold-hi);
+    }
+    .pcard.pop .pcta {
+      background: linear-gradient(135deg, #FFF0BE, #E5B44B); color: #090704; border: none;
+    }
+
+    /* ── SLICE 5: CONTACT & ESCROW FOOTER ──────────────────────── */
+    .foot {
+      padding: 38px 64px 44px;
+      background: linear-gradient(180deg, #080604 0%, #140F08 100%);
+      display: flex; justify-content: space-between; align-items: center; gap: 24px;
+    }
+    .chips { display: flex; gap: 8px; margin-top: 12px; }
+    .chip {
+      padding: 6px 12px; border-radius: 8px;
+      background: rgba(229,180,75,0.08); border: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: var(--gold-hi);
+    }
+  </style>
+</head>
+<body>
+  <main class="thread-canvas">
+    <!-- SLICE 1: FULL-BLEED NANO BANANA 3D HERO -->
+    <section class="hero" data-slice="hero" data-url="https://t.me/ObsidianDesk" data-alt="ObsidianVault Private Research Desk">
+      <img class="hero-art" src="./hero-vault.jpg" alt="" />
+      <div class="hero-vignette"></div>
+
+      <div class="hero-top">
+        <div class="brand"><span class="brand-gem"></span> OBSIDIAN VAULT</div>
+        <div class="cap-badge">● 4 OF 50 SEATS AVAILABLE</div>
+      </div>
+
+      <div class="hero-copy">
+        <div class="kicker">PRIVATE ON-CHAIN &amp; MACRO RESEARCH DESK</div>
+        <h1>Trade Where<br/><span>Smart Money</span><br/>Positions First.</h1>
+        <p class="hero-sub">Institutional whale-wallet tracking, daily NY &amp; Asia liquidity briefs, and asymmetric spot setups — zero hype, strictly capped at 50 verified members.</p>
+        <div class="hero-btns">
+          <div class="btn-gold">Apply for a Seat →</div>
+          <div class="btn-ghost">Escrow Accepted</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="gold-divider"></div>
+
+    <!-- SLICE 2: STATS & ABOUT -->
+    <section class="stats-sec" data-slice="about" data-alt="About Obsidian Vault">
+      <div class="stats-row">
+        <div class="sbox"><div class="sval">140+</div><div class="slbl">Tracked Fund Wallets</div></div>
+        <div class="sbox"><div class="sval">50 Max</div><div class="slbl">Hard Member Cap</div></div>
+        <div class="sbox"><div class="sval">2023</div><div class="slbl">Verified Archive</div></div>
+        <div class="sbox"><div class="sval">100%</div><div class="slbl">Escrow Friendly</div></div>
+      </div>
+
+      <div class="about-card">
+        <div>
+          <div class="kicker" style="margin-bottom:6px;">01 / ABOUT THE DESK</div>
+          <h2>Built for Disciplined Capital</h2>
+          <p>Obsidian Vault was built for spot and swing allocators tired of noisy retail signal channels. Every brief pairs raw on-chain orderflow with clear invalidation levels and macro liquidity structure.</p>
+        </div>
+        <div class="qual">
+          <div>Daily NY &amp; Asia session briefs before market open</div>
+          <div>Real-time whale accumulation &amp; ETF flow alerts</div>
+          <div>Live Sunday portfolio &amp; rotation voice calls</div>
+          <div>Zero-leak searchable Notion thesis archive</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLICE 3: FEATURES -->
+    <section class="feat-sec" data-slice="features" data-alt="What Obsidian Vault Offers">
+      <div class="sec-head">
+        <div class="kicker" style="margin-bottom:0;">02 / INSIDE THE VAULT</div>
+        <h2>Institutional Edge, Delivered Daily</h2>
+      </div>
+      <div class="grid-2">
+        <div class="fcard"><div class="fnum">I</div><div><h3>Whale Orderflow Feed</h3><p>Automated alerts when 140+ curated funds and market makers accumulate, bridge, or unwind major spot positions.</p></div></div>
+        <div class="fcard"><div class="fnum">II</div><div><h3>Daily Liquidity Heatmaps</h3><p>Exact liquidation clusters, CME gaps, funding divergence, and HTF key levels mapped before every session.</p></div></div>
+        <div class="fcard"><div class="fnum">III</div><div><h3>Asymmetric Spot Theses</h3><p>Deep-dive catalyst reports with defined entry zones, invalidation levels, and transparent post-mortems.</p></div></div>
+        <div class="fcard"><div class="fnum">IV</div><div><h3>Private Desk Access</h3><p>Direct discussion with analysts and vetted members — zero spam, zero shilling, strictly moderated.</p></div></div>
+      </div>
+    </section>
+
+    <div class="gold-divider"></div>
+
+    <!-- SLICE 4: PRICING -->
+    <section class="price-sec" data-slice="pricing" data-url="https://t.me/ObsidianDesk" data-alt="Obsidian Vault Membership Tiers">
+      <div class="sec-head">
+        <div class="kicker" style="margin-bottom:0;">03 / MEMBERSHIP ALLOCATION</div>
+        <h2>Reserve Your Seat</h2>
+      </div>
+      <div class="grid-3">
+        <div class="pcard">
+          <div class="pname">Monthly Desk</div>
+          <div class="pprice">$299 <span>/ mo</span></div>
+          <ul class="plist">
+            <li>Full Daily NY &amp; Asia Briefs</li>
+            <li>140+ Whale Wallet Feed</li>
+            <li>Private Member Channel</li>
+            <li>No Auto-Renewal</li>
+          </ul>
+          <div class="pcta">Request Monthly Seat</div>
+        </div>
+        <div class="pcard pop">
+          <div class="pbadge">★ Most Popular · Save $98</div>
+          <div class="pname">Quarterly Vault</div>
+          <div class="pprice">$799 <span>/ 3 mo</span></div>
+          <ul class="plist">
+            <li>Everything in Monthly Desk</li>
+            <li>1-on-1 Portfolio Risk Review</li>
+            <li>Full 2023–2026 Thesis Archive</li>
+            <li>Trusted Forum Escrow Accepted</li>
+          </ul>
+          <div class="pcta">Claim Quarterly Seat →</div>
+        </div>
+        <div class="pcard">
+          <div class="pname">Founding Seat</div>
+          <div class="pprice">$2,400 <span>/ yr</span></div>
+          <ul class="plist">
+            <li>Locked-In Annual Allocation</li>
+            <li>Direct Analyst Signal Line</li>
+            <li>Custom Wallet Tracking Requests</li>
+            <li>Priority Renewal Guarantee</li>
+          </ul>
+          <div class="pcta">Apply for Founding</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="gold-divider"></div>
+
+    <!-- SLICE 5: CONTACT -->
+    <section class="foot" data-slice="contact" data-url="https://t.me/ObsidianDesk" data-alt="Contact Obsidian Vault">
+      <div>
+        <div style="font-family:'Cinzel',serif; font-size:26px; font-weight:800; color:var(--gold-hi);">4 Seats Open for This Cohort.</div>
+        <div class="mono" style="font-size:12.5px; color:var(--muted); margin-top:4px;">Telegram: @ObsidianDesk · Signal: obsidian.01 · Verified Escrow Welcome</div>
+        <div class="chips">
+          <span class="chip">BTC</span><span class="chip">ETH</span><span class="chip">USDC</span><span class="chip">USDT</span><span class="chip">ESCROW ACCEPTED</span>
+        </div>
+      </div>
+      <div class="btn-gold" style="flex-shrink:0;">Message @ObsidianDesk ↗</div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1000" />
+  <title>AgedAccounts.cc — Smooth 20fps Cinematic Animated Hero</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #080A10;
+      color: #F8FAFC;
+      font-family: 'Inter', -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    .thread-canvas {
+      width: 1000px;
+      height: 540px;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+      background: #080A10;
+    }
+
+    /* Ambient drifting spotlight + subtle architectural grid */
+    #bg-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(55% 75% at 72% 45%, rgba(37, 99, 235, 0.34) 0%, transparent 70%),
+        radial-gradient(45% 60% at 20% 15%, rgba(56, 189, 248, 0.16) 0%, transparent 65%),
+        linear-gradient(rgba(255,255,255,0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.028) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    }
+
+    .stage {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      padding: 40px 56px;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 42px;
+      align-items: center;
+    }
+
+    /* Left Column */
+    .brand-row {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 20px;
+    }
+    .prism {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: linear-gradient(135deg, #2563EB, #38BDF8);
+      display: grid; place-items: center;
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.45);
+    }
+    .brand-text {
+      font-family: 'Inter Tight', sans-serif; font-size: 23px; font-weight: 900; letter-spacing: -0.02em;
+    }
+    .brand-text span { color: #38BDF8; }
+
+    .counter-pill {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.10);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      font-size: 12px; font-weight: 700; color: #7DD3FC;
+      margin-bottom: 18px;
+      font-variant-numeric: tabular-nums;
+    }
+    .live-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #10B981; box-shadow: 0 0 10px #10B981;
+    }
+
+    .mask-line { overflow: hidden; }
+    h1 {
+      font-family: 'Inter Tight', sans-serif;
+      font-size: 58px; font-weight: 900; line-height: 0.98; letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+    .grad-word {
+      background: linear-gradient(95deg, #FFFFFF 10%, #38BDF8 60%, #818CF8 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .sub {
+      font-size: 15.5px; color: #94A3B8; line-height: 1.55; margin-bottom: 26px; max-width: 470px;
+    }
+
+    .cta-wrap {
+      display: flex; align-items: center; gap: 14px; position: relative;
+    }
+    #crypto-btn {
+      position: relative; overflow: hidden;
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 24px; border-radius: 13px;
+      background: linear-gradient(135deg, #2563EB, #0EA5E9);
+      color: #fff; font-family: 'Inter Tight', sans-serif;
+      font-weight: 800; font-size: 15px;
+      box-shadow: 0 12px 30px -6px rgba(37, 99, 235, 0.55);
+      transform-origin: center;
+    }
+    #btn-sheen {
+      position: absolute; top: -25%; left: 0; width: 38%; height: 150%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.48), transparent);
+      transform: translateX(-160%) skewX(-22deg);
+    }
+    #ripple {
+      position: absolute;
+      left: 50%; top: 50%;
+      width: 20px; height: 20px;
+      margin-left: -10px; margin-top: -10px;
+      border-radius: 50%;
+      border: 2px solid #7DD3FC;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .meta-tag {
+      font-size: 12px; color: #94A3B8; font-weight: 600;
+    }
+    .meta-tag strong { color: #E2E8F0; }
+
+    #applied-toast {
+      position: absolute;
+      top: -42px; left: 26px;
+      background: #064E3B;
+      border: 1px solid #10B981;
+      color: #A7F3D0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; font-weight: 700;
+      padding: 5px 12px; border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      opacity: 0;
+      transform: translateY(10px) scale(0.92);
+      white-space: nowrap;
+    }
+
+    /* Right Column: Floating Interactive Platform Deck */
+    .deck {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      position: relative;
+      perspective: 900px;
+    }
+    .pcard {
+      background: rgba(19, 23, 35, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 18px;
+      padding: 20px 18px;
+      position: relative;
+      box-shadow: 0 18px 36px -12px rgba(0,0,0,0.65);
+    }
+    .pcard-top {
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;
+    }
+    .pico {
+      width: 42px; height: 42px; border-radius: 11px;
+      display: grid; place-items: center;
+      font-family: 'Inter Tight', sans-serif; font-weight: 900; font-size: 17px; color: #fff;
+    }
+    .pbadge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px; font-weight: 700;
+      padding: 4px 8px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6EE7B7;
+      opacity: 0.55;
+    }
+    .pname { font-family: 'Inter Tight', sans-serif; font-size: 18px; font-weight: 800; }
+    .pmeta { font-size: 11.5px; color: #64748B; margin-top: 2px; }
+    .pprice {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px; font-weight: 700; color: #38BDF8; margin-top: 10px;
+    }
+
+    /* Animated Vector Pointer Cursor */
+    #cursor {
+      position: absolute;
+      left: 0; top: 0;
+      z-index: 30;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.55));
+    }
+  </style>
+</head>
+<body>
+  <main class="thread-canvas">
+    <div id="bg-glow"></div>
+
+    <div class="stage">
+      <div>
+        <div class="brand-row" id="brand-row">
+          <div class="prism" id="prism">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L4 21h4.2l1.6-4h4.4l1.6 4H20L12 3z"/><path d="M10.8 13.5h2.4"/></svg>
+          </div>
+          <div class="brand-text">Aged<span>Accounts</span>.cc</div>
+        </div>
+
+        <div class="counter-pill mono">
+          <span class="live-dot" id="live-dot"></span>
+          <span id="stock-num">3,098,501+</span> ACCOUNTS IN STOCK
+        </div>
+
+        <h1>
+          <div class="mask-line"><span id="h1-a" style="display:inline-block;">Verified Aged</span></div>
+          <div class="mask-line"><span id="h1-b" style="display:inline-block;">Accounts. <span class="grad-word">At Scale.</span></span></div>
+        </h1>
+
+        <p class="sub" id="sub-copy">13 categories · 3,511 live listings · 24h email delivery &amp; 48h warranty. Pay privately with crypto for an instant 10% discount.</p>
+
+        <div class="cta-wrap">
+          <div id="applied-toast">✓ CODE CRYPTO · 10% OFF APPLIED</div>
+          <div id="crypto-btn">
+            <div id="btn-sheen"></div>
+            <div id="ripple"></div>
+            <span>Use Code CRYPTO · 10% Off →</span>
+          </div>
+          <div class="meta-tag"><strong>48h</strong> Warranty<br/><strong>24/7</strong> Support</div>
+        </div>
+      </div>
+
+      <div class="deck">
+        <div class="pcard" id="c0">
+          <div class="pcard-top">
+            <div class="pico" style="background:#1877F2;">f</div>
+            <div class="pbadge" id="b0">INSTANT</div>
+          </div>
+          <div class="pname">Facebook</div>
+          <div class="pmeta">Softreg · Aged · BM</div>
+          <div class="pprice">from $0.166</div>
+        </div>
+
+        <div class="pcard" id="c1">
+          <div class="pcard-top">
+            <div class="pico" style="background:#000; border:1px solid #333;">𝕏</div>
+            <div class="pbadge" id="b1">126K STOCK</div>
+          </div>
+          <div class="pname">X (Twitter)</div>
+          <div class="pmeta">359 listings · Boosted</div>
+          <div class="pprice">from $0.313</div>
+        </div>
+
+        <div class="pcard" id="c2">
+          <div class="pcard-top">
+            <div class="pico" style="background:#2AABEE;">✈</div>
+            <div class="pbadge" id="b2">16K STOCK</div>
+          </div>
+          <div class="pname">Telegram</div>
+          <div class="pmeta">239 listings · Aged</div>
+          <div class="pprice">from $0.833</div>
+        </div>
+
+        <div class="pcard" id="c3">
+          <div class="pcard-top">
+            <div class="pico" style="background:#EA4335;">M</div>
+            <div class="pbadge" id="b3">PVA VERIFIED</div>
+          </div>
+          <div class="pname">Gmail</div>
+          <div class="pmeta">Aged Mail · High Trust</div>
+          <div class="pprice">from $1.874</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sleek Vector Pointer Cursor -->
+    <svg id="cursor" width="28" height="28" viewBox="0 0 28 28" fill="none">
+      <path d="M5 3L22 13.5L13.8 15.6L10.5 23.5L5 3Z" fill="#FFFFFF" stroke="#0B0D13" stroke-width="2" stroke-linejoin="round"/>
+    </svg>
+  </main>
+
+  <script>
+    const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const easeOutCubic = x => 1 - Math.pow(1 - clamp(x), 3);
+    const easeInOutCubic = x => { x = clamp(x); return x < 0.5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3)/2; };
+    const easeOutBack = x => { x = clamp(x); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+    const seg = (t, t0, t1) => clamp((t - t0) / (t1 - t0));
+
+    // Waypoints for smooth cursor choreography across the 6.0s loop
+    // (x, y) in 1000x540 canvas coordinates
+    const waypoints = [
+      { t: 0.00, x: 890, y: 470 },
+      { t: 0.14, x: 640, y: 185 }, // Card 0: Facebook
+      { t: 0.28, x: 845, y: 185 }, // Card 1: X (Twitter)
+      { t: 0.44, x: 640, y: 365 }, // Card 2: Telegram
+      { t: 0.58, x: 845, y: 365 }, // Card 3: Gmail
+      { t: 0.72, x: 215, y: 410 }, // Crypto 10% Off Button
+      { t: 0.86, x: 215, y: 410 }, // Calm hold after click
+      { t: 1.00, x: 890, y: 470 }, // Smooth return for seamless loop
+    ];
+
+    function sampleCursor(t) {
+      for (let i = 0; i < waypoints.length - 1; i++) {
+        const a = waypoints[i], b = waypoints[i + 1];
+        if (t >= a.t && t <= b.t) {
+          const u = easeInOutCubic((t - a.t) / (b.t - a.t));
+          // Add slight organic arc curve between waypoints
+          const arc = Math.sin(u * Math.PI) * -14;
+          return { x: lerp(a.x, b.x, u), y: lerp(a.y, b.y, u) + arc };
+        }
+      }
+      return waypoints[0];
+    }
+
+    const cards = [
+      { el: document.getElementById('c0'), b: document.getElementById('b0'), cx: 640, cy: 185, phase: 0.0 },
+      { el: document.getElementById('c1'), b: document.getElementById('b1'), cx: 845, cy: 185, phase: 1.5 },
+      { el: document.getElementById('c2'), b: document.getElementById('b2'), cx: 640, cy: 365, phase: 3.0 },
+      { el: document.getElementById('c3'), b: document.getElementById('b3'), cx: 845, cy: 365, phase: 4.5 },
+    ];
+
+    const prism = document.getElementById('prism');
+    const stockNum = document.getElementById('stock-num');
+    const liveDot = document.getElementById('live-dot');
+    const bgGlow = document.getElementById('bg-glow');
+    const cryptoBtn = document.getElementById('crypto-btn');
+    const btnSheen = document.getElementById('btn-sheen');
+    const ripple = document.getElementById('ripple');
+    const toast = document.getElementById('applied-toast');
+    const cursor = document.getElementById('cursor');
+
+    window.renderFrame = function(t) {
+      const ang = t * Math.PI * 2;
+
+      // 1. Soft breathing ambient background spotlight
+      const gx = 72 + 5 * Math.sin(ang);
+      const gy = 45 + 6 * Math.cos(ang);
+      bgGlow.style.background =
+        `radial-gradient(55% 75% at ${gx}% ${gy}%, rgba(37, 99, 235, 0.36) 0%, transparent 70%), ` +
+        `radial-gradient(45% 60% at 20% 15%, rgba(56, 189, 248, 0.16) 0%, transparent 65%), ` +
+        `linear-gradient(rgba(255,255,255,0.028) 1px, transparent 1px), ` +
+        `linear-gradient(90deg, rgba(255,255,255,0.028) 1px, transparent 1px)`;
+      bgGlow.style.backgroundSize = '100% 100%, 100% 100%, 40px 40px, 40px 40px';
+
+      // 2. Gentle 3D breathing on prism logo & live dot
+      prism.style.transform = `perspective(400px) rotateY(${10 * Math.sin(ang)}deg) rotateX(${5 * Math.cos(ang)}deg)`;
+      liveDot.style.opacity = (0.55 + 0.45 * Math.sin(ang * 2)).toFixed(3);
+
+      // 3. Smooth live stock counter tick (subtle realistic live inventory increments)
+      const stock = 3098501 + Math.floor(Math.sin(ang) * 18 + 18);
+      stockNum.textContent = stock.toLocaleString('en-US') + '+';
+
+      // 4. Cursor position
+      const cur = sampleCursor(t);
+      // Click press around t=0.73..0.77
+      const clickDown = seg(t, 0.72, 0.745);
+      const clickUp = seg(t, 0.745, 0.78);
+      const pressAmt = clickDown * (1 - clickUp);
+      const curScale = 1 - 0.16 * pressAmt;
+      cursor.style.transform = `translate(${cur.x.toFixed(1)}px, ${cur.y.toFixed(1)}px) scale(${curScale.toFixed(3)})`;
+
+      // 5. Floating parallax + smooth magnetic hover proximity on the 4 platform cards
+      cards.forEach((c) => {
+        const dist = Math.hypot(cur.x - c.cx, cur.y - c.cy);
+        const hover = easeOutCubic(1 - clamp((dist - 20) / 115));
+        const floatY = Math.sin(ang + c.phase) * 4.5;
+        const liftY = floatY - hover * 10;
+        const scale = 1 + hover * 0.045;
+        const rotY = Math.cos(ang + c.phase) * 2.5;
+        c.el.style.transform = `translateY(${liftY.toFixed(2)}px) scale(${scale.toFixed(4)}) rotateY(${rotY.toFixed(2)}deg)`;
+        c.el.style.borderColor = `rgba(56, 189, 248, ${(0.09 + hover * 0.72).toFixed(3)})`;
+        c.el.style.background = `linear-gradient(145deg, rgba(37, 99, 235, ${(0.03 + hover * 0.24).toFixed(3)}), rgba(19, 23, 35, 0.95))`;
+        c.el.style.boxShadow = `0 ${(18 + hover * 12).toFixed(0)}px ${(36 + hover * 14).toFixed(0)}px -12px rgba(0,0,0,0.7), 0 0 ${(hover * 32).toFixed(0)}px -6px rgba(56,189,248,${(hover * 0.55).toFixed(3)})`;
+        c.b.style.opacity = (0.52 + hover * 0.48).toFixed(3);
+        c.b.style.transform = `scale(${(1 + hover * 0.08).toFixed(3)})`;
+      });
+
+      // 6. Crypto button click physics, ripple ring, glossy sheen, and floating toast
+      const btnScale = 1 - 0.055 * pressAmt;
+      cryptoBtn.style.transform = `scale(${btnScale.toFixed(4)})`;
+
+      // Glossy sheen glides smoothly across button during t=0.73..0.85
+      const sheenP = easeInOutCubic(seg(t, 0.73, 0.86));
+      const sheenX = lerp(-160, 420, sheenP);
+      btnSheen.style.transform = `translateX(${sheenX.toFixed(1)}%) skewX(-22deg)`;
+
+      // Expanding ripple ring on click (t=0.74..0.84)
+      const ripP = easeOutCubic(seg(t, 0.74, 0.85));
+      ripple.style.opacity = ripP > 0 && ripP < 1 ? ((1 - ripP) * 0.85).toFixed(3) : '0';
+      ripple.style.transform = `scale(${(1 + ripP * 9).toFixed(2)})`;
+
+      // Floating "10% OFF APPLIED" toast pops up smoothly (t=0.75..0.94)
+      const toastIn = easeOutBack(seg(t, 0.75, 0.81));
+      const toastOut = easeInOutCubic(seg(t, 0.90, 0.96));
+      const toastVis = toastIn * (1 - toastOut);
+      toast.style.opacity = clamp(toastVis).toFixed(3);
+      toast.style.transform = `translateY(${lerp(12, 0, clamp(toastIn)).toFixed(1)}px) scale(${lerp(0.9, 1, clamp(toastIn)).toFixed(3)})`;
+    };
+
+    // Initial preview frame
+    window.renderFrame(0.28);
+  </script>
+</body>
+</html>

@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1200" />
+  <title>Sellize.io — Official Forum Thread Design</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F5F0;
+      --bg-alt: #EFECE4;
+      --surface: #FFFFFF;
+      --ink: #14141F;
+      --muted: #525066;
+      --dim: #7B7890;
+      --indigo: #5B3DF5;
+      --indigo-soft: rgba(91, 61, 245, 0.08);
+      --indigo-border: rgba(91, 61, 245, 0.35);
+      --teal: #00C2A8;
+      --border: rgba(20, 20, 31, 0.09);
+      --shadow-sm: 0 4px 16px rgba(20, 20, 31, 0.04);
+      --shadow-md: 0 18px 42px -12px rgba(20, 20, 31, 0.10);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    .thread-canvas {
+      width: 1200px;
+      margin: 0 auto;
+      background: var(--bg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    section[data-slice] {
+      padding: 60px 68px;
+      position: relative;
+    }
+
+    /* Isometric subtle diamond pattern matching sellize.io */
+    .iso-bg {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(60% 45% at 75% 12%, rgba(91, 61, 245, 0.09) 0%, transparent 65%),
+        radial-gradient(45% 40% at 15% 5%, rgba(0, 194, 168, 0.08) 0%, transparent 60%),
+        linear-gradient(30deg, rgba(20,20,31,0.032) 1px, transparent 1px),
+        linear-gradient(150deg, rgba(20,20,31,0.032) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+    }
+
+    /* Top promo ribbon */
+    .top-announcement {
+      background: linear-gradient(90deg, rgba(91,61,245,0.10), rgba(0,194,168,0.09), rgba(91,61,245,0.10));
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      padding: 10px 24px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .top-announcement strong { color: var(--ink); font-weight: 700; }
+
+    /* Navbar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 26px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 48px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-family: 'Sora', sans-serif;
+      font-weight: 800;
+      font-size: 22px;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      font-size: 13.5px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 600;
+      font-size: 14px;
+      box-shadow: 0 8px 20px -6px rgba(20, 20, 31, 0.35);
+    }
+    .btn.light {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .btn.indigo {
+      background: var(--indigo);
+      color: #fff;
+      box-shadow: 0 10px 26px -8px rgba(91, 61, 245, 0.55);
+    }
+
+    /* Hero */
+    .hero-section {
+      padding: 26px 68px 64px !important;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px 5px 6px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 500;
+      margin-bottom: 22px;
+    }
+    .eyebrow-pill {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      font-weight: 700;
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    h1 {
+      font-family: 'Sora', sans-serif;
+      font-size: 62px;
+      line-height: 1.03;
+      letter-spacing: -0.04em;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+    h1 .accent { color: var(--indigo); }
+    .hero-sub {
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--muted);
+      margin-bottom: 24px;
+      max-width: 520px;
+    }
+    .cat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+    .cat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.85);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .hero-checks {
+      display: flex;
+      gap: 20px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .hero-checks span::before {
+      content: "✓";
+      color: var(--teal);
+      font-weight: 800;
+      margin-right: 6px;
+    }
+
+    /* Hero Right: Live Order Delivery Visual Stack (inspired directly by sellize.io) */
+    .delivery-stage {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+    }
+    .toast-paid {
+      align-self: flex-end;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 18px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+    }
+    .paid-badge {
+      position: absolute;
+      top: -11px;
+      right: 16px;
+      background: #E6FBF6;
+      color: #059669;
+      border: 1px solid rgba(5, 150, 105, 0.25);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .icon-circle {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: #E6FBF6; color: #059669;
+      display: grid; place-items: center; font-weight: 800; font-size: 16px;
+    }
+    .order-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow-md);
+    }
+    .order-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 16px;
+    }
+    .order-status {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 13.5px; font-weight: 700; color: #059669;
+    }
+    .order-row {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin-bottom: 12px;
+    }
+    .order-prod { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 16px; }
+    .order-price { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 18px; }
+    .key-box {
+      background: #F4F2FF;
+      border: 1px dashed rgba(91, 61, 245, 0.38);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 12px;
+    }
+    .key-code { font-size: 14px; font-weight: 600; color: var(--ink); letter-spacing: 0.04em; }
+    .key-copy { font-size: 12px; font-weight: 700; color: var(--indigo); }
+    .order-foot { font-size: 12.5px; color: var(--dim); }
+
+    .mini-flow {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .mini-step {
+      background: rgba(255,255,255,0.85);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+    .mini-step strong { display: block; font-family: 'Sora', sans-serif; font-size: 18px; color: var(--ink); }
+    .mini-step span { font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
+
+    /* ── SLICE 2: GATEWAY & TRUST STRIP ────────────────────────── */
+    .trust-band {
+      padding: 28px 68px !important;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .trust-lbl {
+      font-size: 11.5px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.1em; color: var(--dim); white-space: nowrap;
+    }
+    .gw-list {
+      display: flex; gap: 8px; flex-wrap: nowrap; justify-content: flex-end;
+    }
+    .gw-chip {
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .gw-chip.hi {
+      background: var(--indigo-soft);
+      border-color: var(--indigo-border);
+      color: var(--indigo);
+    }
+
+    /* ── SECTION HEADS ─────────────────────────────────────────── */
+    .sec-head { text-align: center; margin-bottom: 38px; }
+    .sec-kicker {
+      font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--indigo); margin-bottom: 8px;
+    }
+    h2 {
+      font-family: 'Sora', sans-serif;
+      font-size: 38px; font-weight: 800; letter-spacing: -0.035em;
+      margin-bottom: 10px;
+    }
+    .sec-desc { font-size: 15.5px; color: var(--muted); max-width: 620px; margin: 0 auto; line-height: 1.55; }
+
+    /* ── SLICE 3: 3-STEP + 6 FEATURES ──────────────────────────── */
+    .steps-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .step-card {
+      background: var(--ink);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 24px 26px;
+    }
+    .step-num {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px; font-weight: 700;
+      color: var(--teal);
+      margin-bottom: 10px;
+    }
+    .step-card h3 { font-family: 'Sora', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+    .step-card p { font-size: 13.5px; color: #A6A4B8; line-height: 1.5; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      box-shadow: var(--shadow-sm);
+    }
+    .feat-icon {
+      width: 40px; height: 40px; border-radius: 11px;
+      background: var(--indigo-soft); color: var(--indigo);
+      display: grid; place-items: center; margin-bottom: 14px;
+    }
+    .feat-card h3 { font-family: 'Sora', sans-serif; font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+    .feat-card p { font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+
+    /* ── SLICE 4: 4-TIER PRICING (EXACT SELLIZE.IO PLANS) ──────── */
+    .pricing-section {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .plan-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+    }
+    .plan-card.popular {
+      background: linear-gradient(180deg, #F1EEFF 0%, #FFFFFF 45%);
+      border: 1.8px solid var(--indigo);
+      box-shadow: 0 20px 44px -14px rgba(91, 61, 245, 0.25);
+    }
+    .pop-badge {
+      position: absolute;
+      top: -12px; left: 22px;
+      background: var(--ink); color: #fff;
+      font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em;
+      padding: 4px 12px; border-radius: 999px; text-transform: uppercase;
+    }
+    .plan-name { font-family: 'Sora', sans-serif; font-size: 18px; font-weight: 800; }
+    .plan-sub { font-size: 12.5px; color: var(--dim); margin-top: 4px; min-height: 34px; line-height: 1.4; }
+    .plan-price {
+      font-family: 'Sora', sans-serif;
+      font-size: 38px; font-weight: 800; letter-spacing: -0.04em;
+      margin: 14px 0 4px; font-variant-numeric: tabular-nums;
+    }
+    .plan-price span { font-size: 13px; font-weight: 500; color: var(--dim); }
+    .plan-fee {
+      font-size: 12px; font-weight: 600; color: var(--indigo);
+      margin-bottom: 16px; min-height: 32px; line-height: 1.4;
+    }
+    .plan-list {
+      list-style: none; display: flex; flex-direction: column; gap: 9px;
+      font-size: 13px; color: var(--muted); flex: 1; margin-bottom: 20px;
+    }
+    .plan-list li::before { content: "✓"; color: var(--teal); font-weight: 800; margin-right: 8px; }
+    .plan-cta {
+      text-align: center; padding: 11px; border-radius: 11px;
+      font-weight: 700; font-size: 13px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--ink);
+    }
+    .plan-card.popular .plan-cta {
+      background: var(--ink); color: #fff; border-color: var(--ink);
+    }
+
+    /* ── SLICE 5: MIGRATION + SECURITY STRIP ───────────────────── */
+    .migrate-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .migrate-box h3 { font-family: 'Sora', sans-serif; font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+    .migrate-box p { font-size: 14px; color: var(--muted); max-width: 680px; line-height: 1.55; }
+    .mig-pill {
+      display: inline-block;
+      background: #E6FBF6; color: #047857;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+    }
+
+    /* ── SLICE 6: CLICKABLE CTA FOOTER ─────────────────────────── */
+    .footer-cta {
+      background: var(--ink);
+      color: #fff;
+      padding: 44px 68px !important;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      background-image:
+        radial-gradient(45% 120% at 88% 50%, rgba(91, 61, 245, 0.36) 0%, transparent 70%),
+        radial-gradient(35% 100% at 10% 50%, rgba(0, 194, 168, 0.18) 0%, transparent 70%);
+    }
+    .footer-cta h2 { color: #fff; font-size: 32px; margin-bottom: 6px; }
+    .footer-cta p { color: #A6A4B8; font-size: 15px; }
+    .footer-actions { display: flex; gap: 12px; flex-shrink: 0; }
+  </style>
+</head>
+<body>
+  <main class="thread-canvas">
+    <!-- SLICE 1: HERO (CLICKABLE -> REGISTER) -->
+    <div data-slice="hero" data-url="https://sellize.io/register" data-alt="Sellize.io - Sell Digital Products, Delivered Instantly">
+      <div class="top-announcement">
+        <strong>Free plan, no card needed.</strong> Direct payouts to your own gateway · 27 gateways supported → <strong>sellize.io</strong>
+      </div>
+      <section class="hero-section iso-bg">
+        <div class="topbar">
+          <div class="brand">
+            <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+              <defs>
+                <linearGradient id="sg" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#5B3DF5"/>
+                  <stop offset="1" stop-color="#00D4AA"/>
+                </linearGradient>
+              </defs>
+              <polygon points="16,2 29,9.5 29,22.5 16,30 3,22.5 3,9.5" fill="url(#sg)"/>
+              <path d="M11.5 13.2L16 10.6L20.5 13.2M11.5 18.8L16 21.4L20.5 18.8M11.5 13.2L20.5 18.8" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Sellize</span>
+          </div>
+          <div class="nav-links">
+            <span>Features</span>
+            <span>6 Themes</span>
+            <span>Pricing</span>
+            <span>Docs</span>
+            <span>Webhooks</span>
+          </div>
+          <div class="btn">Start free →</div>
+        </div>
+
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-pill">Storefronts</span> Six themes ready on day one • Custom domain + HTTPS</div>
+            <h1>If it’s digital,<br /><span class="accent">sell it.</span></h1>
+            <p class="hero-sub">Open your own store for downloads, keys, software, courses, memberships &amp; services. Buyers pay straight into your account — goods deliver automatically the moment they pay.</p>
+            <div class="cat-pills">
+              <span class="cat-pill">Downloads</span>
+              <span class="cat-pill">Software Licences</span>
+              <span class="cat-pill">Game &amp; Gift Codes</span>
+              <span class="cat-pill">Accounts &amp; Logins</span>
+              <span class="cat-pill">Memberships</span>
+              <span class="cat-pill">Courses</span>
+              <span class="cat-pill">Services</span>
+            </div>
+            <div class="hero-actions">
+              <div class="btn">Start selling free →</div>
+              <div class="btn light">Compare plans</div>
+            </div>
+            <div class="hero-checks">
+              <span>Free plan, no card needed</span>
+              <span>We never hold your money</span>
+              <span>Live in minutes</span>
+            </div>
+          </div>
+
+          <div class="delivery-stage">
+            <div class="toast-paid">
+              <span class="paid-badge mono">+$89.00</span>
+              <div class="icon-circle">$</div>
+              <div>
+                <div style="font-weight:700; font-size:14px;">Paid to your own account</div>
+                <div style="font-size:12px; color:var(--dim);">Straight from your gateway — zero holds</div>
+              </div>
+            </div>
+
+            <div class="order-card">
+              <div class="order-head">
+                <div class="order-status">● Order delivered instantly</div>
+                <span class="mono" style="font-size:11px; color:var(--dim);">SIGNED LINK</span>
+              </div>
+              <div class="order-row">
+                <div class="order-prod">Pro Software Licence Key</div>
+                <div class="order-price">$89.00</div>
+              </div>
+              <div class="key-box">
+                <span class="key-code mono">SELL-9X4K-7TQA-29FD</span>
+                <span class="key-copy">Reserved &amp; Encrypted</span>
+              </div>
+              <div class="order-foot">Key pulled from encrypted pool · Receipt emailed to buyer automatically.</div>
+            </div>
+
+            <div class="mini-flow">
+              <div class="mini-step"><strong>27</strong><span>Gateways</span></div>
+              <div class="mini-step"><strong>0%</strong><span>Fee on Pro</span></div>
+              <div class="mini-step"><strong>6</strong><span>Themes</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SLICE 2: GATEWAY TRUST STRIP -->
+    <section class="trust-band" data-slice="gateways" data-alt="27 Payment Gateways Supported">
+      <div class="trust-lbl">27 Direct Payment Gateways</div>
+      <div class="gw-list">
+        <span class="gw-chip">Stripe</span>
+        <span class="gw-chip">PayPal</span>
+        <span class="gw-chip">BTCPay Server</span>
+        <span class="gw-chip">Crypto</span>
+        <span class="gw-chip">Mollie</span>
+        <span class="gw-chip">Revolut Business</span>
+        <span class="gw-chip">Razorpay</span>
+        <span class="gw-chip">Authorize.Net</span>
+        <span class="gw-chip hi">+19 More</span>
+      </div>
+    </section>
+
+    <!-- SLICE 3: 3-STEP FLOW + 6 CORE FEATURES -->
+    <section data-slice="features" data-alt="Sellize Core Features">
+      <div class="sec-head">
+        <div class="sec-kicker">Orders Deliver Themselves While You Sleep</div>
+        <h2>Everything a Digital Store Needs</h2>
+        <p class="sec-desc">No plugins to reconcile, no servers to maintain, and Sellize never sits in the middle of your payouts.</p>
+      </div>
+
+      <div class="steps-row">
+        <div class="step-card">
+          <div class="step-num">STEP 01</div>
+          <h3>Open Your Store</h3>
+          <p>Sign up free and go live immediately on your own sellize.net address or custom domain with auto-HTTPS.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">STEP 02</div>
+          <h3>Add Digital Stock</h3>
+          <p>Upload files, key pools, encrypted accounts, course invites, or mark custom services as made-to-order.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">STEP 03</div>
+          <h3>Connect Your Gateway</h3>
+          <p>Link Stripe, PayPal, BTCPay Server, or 24+ other gateways. Buyers pay directly into your own account.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="feat-card">
+          <div class="feat-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <h3>Encrypted Stock Pools</h3>
+          <p>Keys and credentials are stored encrypted and reserved at checkout so two buyers never get the same code.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Zero Funds Held</h3>
+          <p>Payouts follow your own gateway’s schedule. Sellize never holds your balance or freezes your earnings.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3>Built-In Support Tickets</h3>
+          <p>Buyers open tickets right from their signed order page with full order history attached — plus verified reviews.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <h3>Coupons &amp; Campaigns</h3>
+          <p>Run percentage or fixed coupons, segment repeat buyers &amp; top spenders, and send targeted email launches.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <h3>Signed Webhooks &amp; API</h3>
+          <p>Trigger Discord roles, licence servers, or Telegram bots automatically on verified payment events.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3>Team Roles &amp; Passkeys</h3>
+          <p>Invite managers or support agents with server-enforced permissions, 2FA, and passkey security.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLICE 4: REAL 4-TIER PRICING (CLICKABLE -> PRICING) -->
+    <section class="pricing-section" data-slice="pricing" data-url="https://sellize.io/pricing" data-alt="Sellize Pricing Plans">
+      <div class="sec-head">
+        <div class="sec-kicker">Start Free • Upgrade When It Pays for Itself</div>
+        <h2>Simple Plans That Grow With Your Store</h2>
+        <p class="sec-desc">Save 30% on yearly billing. Cancel or switch anytime — zero lock-in.</p>
+      </div>
+
+      <div class="grid-4">
+        <div class="plan-card">
+          <div class="plan-name">Free</div>
+          <div class="plan-sub">For opening a store and making your first sales.</div>
+          <div class="plan-price">$0 <span>forever</span></div>
+          <div class="plan-fee">2% platform fee per sale</div>
+          <ul class="plan-list">
+            <li>Up to 100 products</li>
+            <li>2 storefront themes</li>
+            <li>Auto key &amp; file delivery</li>
+            <li>27 payment gateways</li>
+          </ul>
+          <div class="plan-cta">Start Free</div>
+        </div>
+
+        <div class="plan-card">
+          <div class="plan-name">Starter</div>
+          <div class="plan-sub">For stores with regular buyers and room to grow.</div>
+          <div class="plan-price">$9.99 <span>/ mo</span></div>
+          <div class="plan-fee">1% fee · or $83.99/yr (save 30%)</div>
+          <ul class="plan-list">
+            <li>Up to 1,000 products</li>
+            <li>All 6 storefront themes</li>
+            <li>Custom domain + HTTPS</li>
+            <li>Coupons &amp; verified reviews</li>
+          </ul>
+          <div class="plan-cta">Choose Starter</div>
+        </div>
+
+        <div class="plan-card popular">
+          <div class="pop-badge">Most Popular</div>
+          <div class="plan-name">Pro</div>
+          <div class="plan-sub">For growing stores that need zero fees &amp; a team.</div>
+          <div class="plan-price">$29.99 <span>/ mo</span></div>
+          <div class="plan-fee">0% platform fee · $251.99/yr</div>
+          <ul class="plan-list">
+            <li>Unlimited products</li>
+            <li>0% platform fee on sales</li>
+            <li>Email campaigns &amp; segments</li>
+            <li>Team roles &amp; signed webhooks</li>
+          </ul>
+          <div class="plan-cta">Choose Pro →</div>
+        </div>
+
+        <div class="plan-card">
+          <div class="plan-name">Enterprise</div>
+          <div class="plan-sub">For high-volume merchants &amp; multiple stores.</div>
+          <div class="plan-price">$99.99 <span>/ mo</span></div>
+          <div class="plan-fee">0% platform fee · $839.99/yr</div>
+          <ul class="plan-list">
+            <li>Multiple stores &amp; no limits</li>
+            <li>0% platform fee on sales</li>
+            <li>Priority onboarding &amp; SLA</li>
+            <li>Dedicated migration help</li>
+          </ul>
+          <div class="plan-cta">Choose Enterprise</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLICE 5: 1-CLICK MIGRATION (CLICKABLE -> MIGRATION DOCS) -->
+    <section data-slice="migration" data-url="https://sellize.io/docs/products/move-from-sellauth-or-sell-app" data-alt="Migrate from SellAuth or Sell.app to Sellize">
+      <div class="migrate-box">
+        <div>
+          <div class="mig-pill">Switching Platforms?</div>
+          <h3>Already selling on SellAuth or Sell.app?</h3>
+          <p>Bring your products, unsold key stock, coupons, and verified reviews over in minutes — keep your buyers and zero downtime while cutting platform fees to 0%.</p>
+        </div>
+        <div class="btn light" style="flex-shrink:0;">View Migration Guide →</div>
+      </div>
+    </section>
+
+    <!-- SLICE 6: CLICKABLE CTA FOOTER -->
+    <section class="footer-cta" data-slice="cta-footer" data-url="https://sellize.io/register" data-alt="Create Your Free Store on Sellize.io">
+      <div>
+        <h2>Launch Your Store on Sellize.io Today</h2>
+        <p>Free plan forever · No credit card required · Direct payouts to your own gateway.</p>
+      </div>
+      <div class="footer-actions">
+        <div class="btn indigo" style="padding:14px 26px;">Start Selling Free →</div>
+        <div class="btn light" style="background:rgba(255,255,255,0.10); color:#fff; border-color:rgba(255,255,255,0.18);">sellize.io/docs</div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,8 @@
+[center]
+[url=https://sellize.io/register][img]YOUR_IMAGE_HOST_URL/01_hero.png[/img][/url]
+[img]YOUR_IMAGE_HOST_URL/02_gateways.png[/img]
+[img]YOUR_IMAGE_HOST_URL/03_features.png[/img]
+[url=https://sellize.io/pricing][img]YOUR_IMAGE_HOST_URL/04_pricing.png[/img][/url]
+[url=https://sellize.io/docs/products/move-from-sellauth-or-sell-app][img]YOUR_IMAGE_HOST_URL/05_migration.png[/img][/url]
+[url=https://sellize.io/register][img]YOUR_IMAGE_HOST_URL/06_cta-footer.png[/img][/url]
+[/center]
